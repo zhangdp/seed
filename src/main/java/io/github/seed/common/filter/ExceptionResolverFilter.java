@@ -30,14 +30,19 @@ public class ExceptionResolverFilter extends OncePerRequestFilter implements Ord
             filterChain.doFilter(request, response);
         } catch (Exception e) {
             log.debug("ExceptionResolverFilter: {}", request.getRequestURI());
+            if (response.isCommitted()) {
+                throw e;
+            }
             // 委托给全局异常处理器
-            handlerExceptionResolver.resolveException(request, response, null, e);
+            if (handlerExceptionResolver.resolveException(request, response, null, e) == null) {
+                throw e;
+            }
         }
     }
 
     @Override
     public int getOrder() {
-        // 最高执行顺序，在所有filter之前
-        return Ordered.HIGHEST_PRECEDENCE;
+        // 最高执行顺序，在编码filter之后但在所有filter之前
+        return Ordered.HIGHEST_PRECEDENCE + 1;
     }
 }
