@@ -5,11 +5,11 @@ spring:
       database: 0
       host: 127.0.0.0
       port: 6379
-      password: 123456
+      password: ENC(I/1pFBjwMlbzYeBlObjKrZbcFvpJbKCWB/Z8d2j8PUgqIrWTBD8bsdXNjrw/hySx)
   datasource:
     url: jdbc:postgresql://127.0.0.1:5432/seed_db?currentSchema=public&connectTimeout=5&socketTimeout=60&tcpKeepAlive=true&stringtype=unspecified
     username: seed
-    password: 123456
+    password: ENC(R1XxrUWCrjENfVLO7PGyf6hYTrzaNogsn8jYPgXFN4mVt/7rGVtc7jYQb3cmn2bR)
 management:
   endpoint:
     health:

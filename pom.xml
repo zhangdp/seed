@@ -24,6 +24,7 @@
         <springdoc.version>3.3.0</springdoc.version>
         <aws-s3.version>2.57.13</aws-s3.version>
         <spring-boot-admin.version>4.1.4</spring-boot-admin.version>
+        <jasypt.version>6.1.1</jasypt.version>
     </properties>
 
     <dependencies>
@@ -181,6 +182,13 @@
                 </exclusion>
             </exclusions>
         </dependency>
+        <!-- 配置加密 Source: https://mvnrepository.com/artifact/com.github.ulisesbocchio/jasypt-spring-boot-starter -->
+        <!-- 得到加密后的值：mvn jasypt:encrypt-value -Djasypt.encryptor.password="thePassword" -Djasypt.plugin.value="theValueYouWantToEncrypt" -->
+        <dependency>
+            <groupId>com.github.ulisesbocchio</groupId>
+            <artifactId>jasypt-spring-boot-starter</artifactId>
+            <version>${jasypt.version}</version>
+        </dependency>
 
     </dependencies>
 
@@ -213,6 +221,11 @@
                         </exclude>
                     </excludes>
                 </configuration>
+            </plugin>
+            <plugin>
+                <groupId>com.github.ulisesbocchio</groupId>
+                <artifactId>jasypt-maven-plugin</artifactId>
+                <version>${jasypt.version}</version>
             </plugin>
         </plugins>
     </build>

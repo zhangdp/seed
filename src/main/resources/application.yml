@@ -7,7 +7,7 @@ spring:
   profiles:
     active: dev
   application:
-    name: @artifactId@
+    name: "@project.artifactId@"
   threads:
     virtual:
       enabled: true
@@ -32,7 +32,7 @@ spring:
       database: 0
       host: 127.0.0.0
       port: 6379
-      password: 123456
+      password: ENC(FhI7vCG8jEsM2LIqnMg2w5dcnxOpQxUDLH9goFgWoAPouofhrUW13HMVXo29VKhE)
       connect-timeout: 5s
       lettuce:
         pool:
@@ -55,7 +55,7 @@ spring:
     driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://127.0.0.1:5432/seed_db?currentSchema=public&connectTimeout=5&socketTimeout=60&tcpKeepAlive=true&stringtype=unspecified
     username: seed
-    password: 123456
+    password: ENC(frKPs28gGYLG7dOsUAt4tVCBq2zikedyY/jH5sYTI3t+joMBgPnbAx5G6PGeIvYZ)
     connection-fetch: lazy
     hikari:
       # 启用虚拟线程可以大幅提升连接数
@@ -87,6 +87,9 @@ mybatis-flex:
     logic-delete-column: deleted
     normal-value-of-logic-delete: 0
     deleted-value-of-logic-delete: 1
+jasypt:
+  encryptor:
+    password: Seed_2026
 logging:
   level:
     root: info
