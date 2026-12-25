@@ -21,7 +21,7 @@
         <tianai-captcha.version>1.5.5</tianai-captcha.version>
         <mybatis-flex.version>1.11.8</mybatis-flex.version>
         <jjwt.version>0.12.7</jjwt.version>
-        <springdoc.version>3.2.1</springdoc.version>
+        <springdoc.version>3.3.0</springdoc.version>
         <aws-s3.version>2.57.13</aws-s3.version>
         <spring-boot-admin.version>4.1.4</spring-boot-admin.version>
     </properties>
